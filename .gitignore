@@ -1,0 +1,19 @@
+# data / outputs
+*.root
+*.csv
+*.txt
+*.png
+*.eps
+outputs/*
+!outputs/README.md
+!outputs/.gitkeep
+
+# python
+__pycache__/
+*.pyc
+.venv*/
+.ipynb_checkpoints/
+
+# editor / system
+.DS_Store
+*.swp
