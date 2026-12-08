@@ -20,39 +20,26 @@
 
 ## 2. 物理与算法
 
-先约定符号（与代码变量的对应见 2.6）：
-
-| 符号 | 含义 |
-|---|---|
-| $E_j$、$E_c$、$\Delta E_j$ | 能段中心、宽度 |
-| $\Phi_p$、$\Phi_\gamma$ | 质子、伽马微分通量 |
-| $A_0$ | 阵列几何面积 |
-| $\varepsilon_p$、$\varepsilon_\gamma$ | 质子、伽马保留率（γ/p 判别后） |
-| $A_{\rm eff}=A_0\varepsilon\cos\theta$ | 有效面积 |
-| $T_k$、$\Omega_k$ | 第 $k$ 个天区的曝光、立体角 |
-| $z$ | 质子保留率权重（代码 `zsum`） |
-| $\alpha_j$ | 伽马保留率（代码 `alphaFac`） |
-| $K_j$、$K_{\Omega,j}$ | 伽马有效曝光（点源、弥散） |
-| $S$、$F_j$ | 5σ 信号数、微分通量 |
+每个能段用中心能量 $E$ 和宽度 $\Delta E$ 表示，按能段独立计算。
 
 ### 2.1 背景（仅质子）
 
 $$
-N_b^j=\sum_k\sum_t \Phi_p(E_j)\,\Delta E_j\,A_{{\rm eff},p,k}(t)\,T_k(t)\,\Omega_k\,z
+N_b=\sum_k\sum_t \Phi_p(E)\,\Delta E\,A_{{\rm eff},p,k}(t)\,T_k(t)\,\Omega_k\,z
 $$
 
 其中 $A_{{\rm eff},p,k}=A_0\,\varepsilon_{p,k}\cos\theta_k$，$z=\varepsilon_p$ 是质子在 γ/p 判别后的保留率。背景只含质子，没有 He、CNO、Fe、电子；若真实本底包含这些成分，$N_b$ 会更大，当前灵敏度偏乐观。
 
 ### 2.2 信号与 Li & Ma
 
-代码采用能段中心近似，把 $E_c$ 处的伽马通量当作能段平均值：
+代码采用能段中心近似，把 $E$ 处的伽马通量当作能段平均值：
 
 $$
-N_s^j=\Phi_\gamma(E_j)\,\Delta E_j\,K_j
+N_s=\Phi_\gamma(E)\,\Delta E\,K
 $$
 
 $$
-K_j=\sum_t A_{{\rm eff},\gamma}(t)\,T(t)
+K=\sum_t A_{{\rm eff},\gamma}(t)\,T(t)
 $$
 
 显著度用 Li & Ma 形式，记背景计数 $B=N_b$、信号计数 $S=N_s$：
@@ -74,24 +61,24 @@ $$
 点源（总通量，分母不含立体角）：
 
 $$
-F_j=\frac{S}{\alpha_j\cdot0.68\cdot K_j\cdot10^4\cdot\Delta E_j}
+F=\frac{S}{\alpha\cdot0.68\cdot K\cdot10^4\cdot\Delta E}
 $$
 
-弥散（per sr，$K_{\Omega,j}$ 已含曝光加权立体角）：
+弥散（per sr，$K_\Omega$ 已含曝光加权立体角）：
 
 $$
-F_j=\frac{S}{\alpha_j\cdot K_{\Omega,j}\cdot10^4\cdot\Delta E_j}
-$$
-
-$$
-K_{\Omega,j}=\sum_t A_{{\rm eff},\gamma}(t)\,\sum_k T_k(t)\,\Omega_k
+F=\frac{S}{\alpha\cdot K_\Omega\cdot10^4\cdot\Delta E}
 $$
 
 $$
-E^2\frac{dN}{dE}=\left(\frac{E_j}{1000}\right)^2 F_j\cdot1000
+K_\Omega=\sum_t A_{{\rm eff},\gamma}(t)\,\sum_k T_k(t)\,\Omega_k
 $$
 
-其中 $\alpha_j=\varepsilon_\gamma$ 是伽马保留率；0.68 是点源在 φ68 窗内的包含比例，只乘在点源信号上，不进入背景；$10^4$ 把 m² 换成 cm²；$\Delta E_j$ 单位 GeV。点源结果单位 TeV cm⁻² s⁻¹，弥散再加 sr⁻¹。
+$$
+E^2\frac{dN}{dE}=\left(\frac{E}{1000}\right)^2 F\cdot1000
+$$
+
+其中 $\alpha=\varepsilon_\gamma$ 是伽马保留率；0.68 是点源在 φ68 窗内的包含比例，只乘在点源信号上，不进入背景；$10^4$ 把 m² 换成 cm²；$\Delta E$ 单位 GeV。点源结果单位 TeV cm⁻² s⁻¹，弥散再加 sr⁻¹。
 
 ### 2.4 ROI
 
@@ -126,8 +113,8 @@ $$
 
 | 项目 | 本代码做法 |
 |---|---|
-| 能段积分 | 用 $E_c$ 处通量乘 $\Delta E$；无谱指数、无 $(E/E_c)^\beta$ 积分 |
-| 能谱迁移 | 无迁移矩阵，直接用当前能段 $E_c$ 的有效面积 |
+| 能段积分 | 用 $E$ 处通量乘 $\Delta E$；无谱指数、无能段内幂律积分 |
+| 能谱迁移 | 无迁移矩阵，直接用当前能段 $E$ 的有效面积 |
 | cosθ | 取天顶角区间中点 (10°、27.5°、42.5°)，不做曝光分布加权 |
 | 本底组成 | 仅质子 |
 | φ68 | 按间距取固定数组，同一间距下不按重建质量细分 |
@@ -137,17 +124,18 @@ $$
 
 | 符号 | 代码变量 | 含义 |
 |---|---|---|
+| $E$、$\Delta E$ | `Ecenter`、`DeltaE` | 能段中心、宽度 |
+| $\Phi_p$、$\Phi_\gamma$ | `proton_spectrum` / 通量 | 质子、伽马微分通量 |
 | $A_0$ | `geom_area_m2` | 阵列几何面积 |
-| $\varepsilon_p$ | `gEffProton[t]->Eval(...)` | 质子效率 |
-| $\varepsilon_\gamma$ | `gEffGamma[t]->Eval(...)` | 伽马效率 |
+| $A_{\rm eff}$ | `Aeff_proton_m2`、`Aeff_gamma_m2` | 有效面积 |
+| $\varepsilon_p$、$\varepsilon_\gamma$ | `gEffProton`、`gEffGamma` | 质子、伽马效率 |
+| $T_k$ | `exposure_sec`、`exp_per_file` | 曝光 |
+| $\Omega_k$ | `omega_psf`、`omega_single` | 立体角 |
 | $z$ | `cfg.zsum[i]` | 质子保留率 |
-| $\alpha_j$ | `cfg.alphaFac[i]` | 伽马保留率 |
-| $T$ | `exposure_sec[t]` / `exp_per_file[k][t]` | 曝光 |
-| $\Omega_k$ | `omega_psf[i]` / `omega_single[k]` | 立体角 |
-| $K_j$ | `AeffT_gamma_m2s` | 伽马有效曝光 |
-| $K_{\Omega,j}$ | `sum_AeffT_omega_m2s_sr` | 含 Ω 的伽马有效曝光 |
+| $\alpha$ | `cfg.alphaFac[i]` | 伽马保留率 |
+| $K$、$K_\Omega$ | `AeffT_gamma_m2s`、`sum_AeffT_omega_m2s_sr` | 伽马有效曝光 |
 | $S$ | `Ns_5sigma` | 5σ 信号数 |
-| $F_j$ | `Phi_gamma` | $E_c$ 处微分通量 |
+| $F$ | `Phi_gamma` | 微分通量 |
 
 ---
 
