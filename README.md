@@ -172,9 +172,9 @@ root -l -b -q 'macros/compute_sensitivity_multi.C(0.2)'
 | 宏 | 输出 | 内容 |
 |---|---|---|
 | `compute_pointsource_multi.C` | `point_source_sensitivity.csv` | 逐方案、逐曝光、逐能段的结构化结果 |
-| | `point_source_sensitivity_details.txt` | 人读明细 |
+| | `point_source_sensitivity_details.txt` |  |
 | `compute_sensitivity_multi.C` | `sensitivity_summary.csv` | 同上（弥散，per sr） |
-| | `sensitivity_details.txt` | 人读明细 |
+| | `sensitivity_details.txt` |  |
 | 1/5 面积运行 | `*_area1_5.csv`、`*_details_area1_5.txt` | 对应 1/5 面积 |
 
 点源 CSV 列：
