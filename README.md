@@ -1,6 +1,6 @@
 # DGE 点源与弥散灵敏度（MPA-Sensitivity）
 
-基于 ROOT 的两套 5σ 灵敏度计算，以及配套的绘图、对比研究和报告生成代码。  
+基于 ROOT 的两套 5σ 灵敏度计算，以及配套的报告生成代码。  
 分析能段为 8 个 0.25 dex 的 bin（$\log_{10}(E/\mathrm{GeV})=5.5\text{–}7.5$，其中 6 个 bin 有非零 $z_{\rm sum}$），覆盖 18 个阵列方案、2 种阵列面积和 1/3/10 年曝光。
 
 ---
@@ -11,14 +11,7 @@
 |---|---|
 | `macros/compute_pointsource_multi.C` | 点源灵敏度：18 方案 × 2 面积 × 1/3/10 年 |
 | `macros/compute_sensitivity_multi.C` | 弥散灵敏度：22 个银道坐标格子，曝光加权立体角 |
-| `scripts/plot_pointsource_sensitivity.py` | 读点源 CSV，画 3×3 灵敏度图 |
-| `scripts/plot_sensitivity.py` | 读弥散 CSV，画灵敏度对比图 |
-| `scripts/plot_ns.py` | $N_s$、$\sqrt{N_{\rm off}}$、$N_s/\sqrt{N_{\rm off}}$ 诊断图 |
-| `scripts/plot_noff.py` | 背景 $N_{\rm off}$ 随能量/面积变化 |
-| `scripts/plot_ratio_consistency.py` | 1 年/10 年比值一致性与散射图 |
-| `scripts/plot_zsum_area.py`、`plot_zsum_sqrt_area.py` | $z_{\rm sum}$ 与面积标度关系 |
-| `studies/compute_pointsource_multi_old10.C` | 旧版实现（Ns≥10 下限 + 旧求解器），仅用于对比 |
-| `studies/compare_old10_vs_new.py` | 旧版 vs 新版逐 bin 对比 |
+| `studies/compute_pointsource_multi_old10.C` | 旧版实现（Ns≥10 下限 + 旧求解器），仅作历史参考 |
 | `make_report.py` | 生成方法/结果 PDF 报告 |
 | `弥散与点源灵敏度计算方法.pdf` | 方法、公式、结果表、代码位置 |
 | `trigger_eff_*.root` | 触发/重建效率（质子与伽马，3 个天顶角区间） |
@@ -150,7 +143,7 @@ $$
 ## 4. 环境依赖
 
 - **ROOT** 6.3x（测试于 6.32.06）；需要 `TFile`、`TGraph`、`TH1F`、`TString`。
-- **Python 3** + `matplotlib`（绘图脚本）；报告中文字体需要 `Noto Serif CJK SC` 与 `Noto Sans Mono CJK SC`。
+- **Python 3** + `matplotlib`（仅用于生成 PDF 报告）；报告中文字体需要 `Noto Serif CJK SC` 与 `Noto Sans Mono CJK SC`。
 - 不需要额外的 ROOT 库或网络服务。
 
 ---
@@ -219,23 +212,7 @@ Noff_total, Ns_5sigma, Phi_gamma, E2dNdE_TeV_cm2_s_sr
 
 ---
 
-## 7. 绘图
-
-先运行宏生成 CSV，再在仓库根目录执行：
-
-```bash
-python3 scripts/plot_pointsource_sensitivity.py   # -> point_source_sensitivity*.png/pdf
-python3 scripts/plot_sensitivity.py               # -> sensitivity_comparison.png/pdf
-python3 scripts/plot_ns.py                        # -> sensitivity_Ns_*.png/pdf
-python3 scripts/plot_noff.py                      # -> noff_vs_energy.png/pdf
-python3 scripts/plot_ratio_consistency.py         # -> ratio_consistency*.png/pdf
-```
-
-绘图脚本读取当前目录的 `sensitivity_summary.csv` 或 `point_source_sensitivity*.csv`，不直接读 ROOT 文件。
-
----
-
-## 8. 报告
+## 7. 报告
 
 - 已生成：[`弥散与点源灵敏度计算方法.pdf`](弥散与点源灵敏度计算方法.pdf)
 - 重新生成：编辑 `make_report.py` 顶部的 `WORK` 为仓库路径，先运行宏生成 CSV，然后：
@@ -248,7 +225,7 @@ python3 make_report.py
 
 ---
 
-## 9. 复现检查
+## 8. 复现检查
 
 用仓库自带输入跑上面的命令后，可对照：
 
@@ -258,13 +235,13 @@ python3 make_report.py
 
 ---
 
-## 10. 版本与变更
+## 9. 版本与变更
 
 - **2026-12**：Li & Ma 改为精确二分；移除 $N_s\ge10$ 下限；曝光扩展到 3 年；加入 1/5 面积；弥散归一化改为曝光加权立体角（修正此前约 20 倍偏低）。
 - `studies/` 下的旧实现仅用于历史对比，不建议用于正式结果。
 
 ---
 
-## 11. 说明
+## 10. 说明
 
 本仓库为内部研究代码。输入数据（效率、曝光）已随仓库提供；结果 CSV、图与中间产物不入库，运行宏可重新生成。
