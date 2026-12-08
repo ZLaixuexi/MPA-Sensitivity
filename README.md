@@ -11,7 +11,7 @@
 |---|---|
 | `macros/compute_pointsource_multi.C` | 点源灵敏度：18 方案 × 2 面积 × 1/3/10 年 |
 | `macros/compute_sensitivity_multi.C` | 弥散灵敏度：22 个银道坐标格子，曝光加权立体角 |
-| `studies/compute_pointsource_multi_old10.C` | 设置 Ns≥10 下限 ） |
+| `studies/compute_pointsource_multi_old10.C` | 设置 Ns≥10 下限  |
 | `make_report.py` | 生成方法/结果 PDF 报告 |
 | `弥散与点源灵敏度计算方法.pdf` | 方法、公式、结果表、代码位置 |
 | `trigger_eff_*.root` | 触发/重建效率（质子与伽马，3 个天顶角区间） |
