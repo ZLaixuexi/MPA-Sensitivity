@@ -1,5 +1,4 @@
-# data / outputs
-*.root
+# outputs / intermediate products
 *.csv
 *.txt
 *.png
@@ -7,6 +6,14 @@
 outputs/*
 !outputs/README.md
 !outputs/.gitkeep
+
+# ROOT files are mostly excluded, but the analysis inputs are tracked
+*.root
+!trigger_eff_v4_zen3.root
+!trigger_eff_v3_zen3.root
+!trigger_eff_100m_zen3.root
+!crab_results_0.1bin.root
+!DGE_40_2_exposure/*.root
 
 # python
 __pycache__/
