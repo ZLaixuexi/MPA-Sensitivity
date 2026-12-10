@@ -16,7 +16,9 @@
 | `studies/compute_diffuse_beta3.C` | 弥散伽马谱 β=-3 对照（仅 75m:40 5Qmax） |
 | `scripts/plot_pointsource_beta3.py` | 画点源平谱 vs β=-3 对比图 |
 | `scripts/plot_diffuse_beta3.py` | 画弥散平谱 vs β=-3 对比图 |
-| `figures/` | 现成的点源、弥散与 β=-3 对比图（PNG/PDF） |
+| `plotting/spectrum_5sources_absorption.C` | 五源谱 + 本工作灵敏度对比图 |
+| `plotting/` | 画图所需的源谱、吸收、LHAASO/PEPS 与本工作灵敏度 txt |
+| `figures/` | 现成的点源、弥散、β=-3 与五源谱对比图（PNG/PDF） |
 | `弥散与点源灵敏度计算方法.pdf` | 方法、公式、结果表、代码位置 |
 | `trigger_eff_*.root` | 触发/重建效率（质子与伽马，3 个天顶角区间） |
 | `crab_results_0.1bin.root` | 点源曝光（Crab 方向，hZenAll，1 年基准） |
@@ -253,6 +255,25 @@ python3 scripts/plot_diffuse_beta3.py
 两张图的上半部分是绝对灵敏度（实线=平谱，虚线=β=-3），下半部分是 β=-3 / 平谱 的比值。
 
 结果：点源和弥散的比值相同，422 TeV 为 0.992，750 TeV 0.975，1334 TeV 0.963，2371 TeV 0.961，4217 TeV 0.960，7499 TeV 0.960；1/3/10 年也相同（比值只取决于能段内谱权重与有效面积）。即 β=-3 比平谱假设低约 0.4%–4%。弥散的具体数值例如 422 TeV、1 年：平谱 3.057e-12，β=-3 为 3.032e-12（sr⁻¹）。
+
+### 7.2 五源谱与本工作灵敏度对比
+
+`plotting/spectrum_5sources_absorption.C` 保留原来的五个源谱（Crab、Cyg X-3、GRS 1915+105、J1849-0002、Peanut）和吸收修正，但把原来的 MPA 灵敏度曲线换成本工作的 75m:40 (5Qmax+1x90%) 灵敏度，并加上 3 年：
+
+- `plotting/Sensitivity_1yr.txt`、`Sensitivity_3yr.txt`、`Sensitivity_10yr.txt`：从 `point_source_sensitivity.csv` 的 75m:40 5Qmax 结果生成
+- `plotting/LHAASO_1year.txt`、`PEPS_1year.txt`
+- `plotting/Crab_abs.txt`、`CygX3_abs.txt`、`GRS1915+105_abs.txt`、`J1849_0002_abs.txt`、`Peanut_abs.txt`
+
+运行：
+
+```bash
+cd plotting
+root -l -b -q 'spectrum_5sources_absorption.C'
+```
+
+图例中 `This work 1 yr / 3 yr / 10 yr` 分别是红、蓝、深红粗线。输出写到 `figures/spectrum_5sources_high_contrast.png` 和 `.pdf`。
+
+> 若重新运行点源宏更新了 CSV，可用 75m:40 (5Qmax+1x90%) 的 1/3/10 年 E²dN/dE 重新生成这三个 `Sensitivity_*.txt`。
 
 ---
 

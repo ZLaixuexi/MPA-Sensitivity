@@ -1,6 +1,7 @@
 # outputs / intermediate products
 *.csv
 *.txt
+!plotting/*.txt
 *.png
 !figures/*.png
 *.eps
