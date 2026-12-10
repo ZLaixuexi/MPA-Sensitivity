@@ -273,6 +273,8 @@ root -l -b -q 'spectrum_5sources_absorption.C'
 
 图例中 `This work 1 yr / 3 yr / 10 yr` 分别是红、蓝、深红粗线。输出写到 `figures/spectrum_5sources_high_contrast.png` 和 `.pdf`。
 
+![五源谱与本工作灵敏度对比](figures/spectrum_5sources_high_contrast.png)
+
 > 若重新运行点源宏更新了 CSV，可用 75m:40 (5Qmax+1x90%) 的 1/3/10 年 E²dN/dE 重新生成这三个 `Sensitivity_*.txt`。
 
 ---
