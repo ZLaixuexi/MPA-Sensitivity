@@ -153,11 +153,11 @@ void spectrum_5sources_absorption()
     Color_t c_orange  = TColor::GetColor("#FF8800"); // PEPS
 
     // 源谱极淡色
-    Color_t c_crab   = TColor::GetColor("#F0D8FF"); // 极淡紫
-    Color_t c_cyg    = TColor::GetColor("#C0E8FF"); // 极淡蓝
-    Color_t c_grs    = TColor::GetColor("#FFC8EE"); // 极淡洋红
-    Color_t c_j1849  = TColor::GetColor("#FFD8B0"); // 极淡橙
-    Color_t c_peanut = TColor::GetColor("#80E0E0"); // 极淡青
+    Color_t c_crab   = TColor::GetColor("#B07AE0"); // 紫
+    Color_t c_cyg    = TColor::GetColor("#4FA8E8"); // 蓝
+    Color_t c_grs    = TColor::GetColor("#E060B0"); // 洋红
+    Color_t c_j1849  = TColor::GetColor("#E8A040"); // 橙
+    Color_t c_peanut = TColor::GetColor("#20B2AA"); // 青
 
     //==========================
     // 读取灵敏度
@@ -260,7 +260,7 @@ void spectrum_5sources_absorption()
             g_l->SetPoint(i, E, s.fspec->Eval(E));
         }
         g_l->SetLineColor(s.c);
-        g_l->SetLineWidth(1);
+        g_l->SetLineWidth(1.3);
         g_l->SetLineStyle(2);
         g_l->Draw("L same");
 
@@ -271,7 +271,7 @@ void spectrum_5sources_absorption()
             g_s->SetPoint(i, E, s.fspec->Eval(E));
         }
         g_s->SetLineColor(s.c);
-        g_s->SetLineWidth(1);
+        g_s->SetLineWidth(1.3);
         g_s->SetLineStyle(1);
         g_s->Draw("L same");
 
@@ -286,7 +286,7 @@ void spectrum_5sources_absorption()
             g_h->SetPoint(i, E, (spec / abs_E2) * abs_E);
         }
         g_h->SetLineColor(s.c);
-        g_h->SetLineWidth(1);
+        g_h->SetLineWidth(1.3);
         g_h->SetLineStyle(2);
         g_h->Draw("L same");
 
