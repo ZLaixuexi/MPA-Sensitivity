@@ -12,7 +12,9 @@
 | `macros/compute_sensitivity_multi.C` | 弥散灵敏度：22 个银道坐标格子，曝光加权立体角 |
 | `scripts/plot_pointsource_sensitivity.py` | 读点源 CSV，画 3×3 灵敏度图 |
 | `scripts/plot_diffuse_sensitivity.py` | 读弥散 CSV，画 3×3 灵敏度图（per sr） |
-| `figures/` | 现成的点源与弥散灵敏度图（PNG/PDF，标称与 1/5 面积） |
+| `studies/compute_pointsource_beta3.C` | 伽马谱 β=-3 对照（仅 75m:40 5Qmax） |
+| `scripts/plot_pointsource_beta3.py` | 画平谱 vs β=-3 对比图 |
+| `figures/` | 现成的点源、弥散与 β=-3 对比图（PNG/PDF） |
 | `弥散与点源灵敏度计算方法.pdf` | 方法、公式、结果表、代码位置 |
 | `trigger_eff_*.root` | 触发/重建效率（质子与伽马，3 个天顶角区间） |
 | `crab_results_0.1bin.root` | 点源曝光（Crab 方向，hZenAll，1 年基准） |
@@ -228,6 +230,19 @@ python3 scripts/plot_diffuse_sensitivity.py
 - `diffuse_sensitivity_area1_5.png` / `.pdf`（1/5 面积，per sr）
 
 `figures/` 里已经放了这四套图，可直接查看；重新运行宏后可以用脚本覆盖生成。
+
+### 7.1 伽马谱 β=-3 对照
+
+`studies/compute_pointsource_beta3.C` 对 75m:40 (5Qmax+1x90%) 单独计算一版“伽马谱不是平的、而是 Φ<sub>γ</sub> ∝ E<sup>-3</sup>”的灵敏度：
+
+```bash
+root -l -b -q 'studies/compute_pointsource_beta3.C(-3.0)'
+python3 scripts/plot_pointsource_beta3.py
+```
+
+输出 `point_source_beta3.csv`、`point_source_beta3.png/.pdf`（上图是绝对灵敏度，下图是 β=-3 / 平谱 的比值）。
+
+结果：比值在 422 TeV 为 0.992，750 TeV 0.975，1334 TeV 0.963，2371 TeV 0.961，4217 TeV 0.960，7499 TeV 0.960；1/3/10 年相同（比值只取决于能段内的谱权重与有效面积）。即 β=-3 比平谱假设低约 0.4%–4%。
 
 ---
 
