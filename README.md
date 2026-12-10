@@ -10,6 +10,8 @@
 |---|---|
 | `macros/compute_pointsource_multi.C` | 点源灵敏度：18 方案 × 2 面积 × 1/3/10 年 |
 | `macros/compute_sensitivity_multi.C` | 弥散灵敏度：22 个银道坐标格子，曝光加权立体角 |
+| `scripts/plot_pointsource_sensitivity.py` | 读点源 CSV，画 3×3 灵敏度图 |
+| `figures/` | 现成的点源灵敏度图（PNG/PDF，标称与 1/5 面积） |
 | `弥散与点源灵敏度计算方法.pdf` | 方法、公式、结果表、代码位置 |
 | `trigger_eff_*.root` | 触发/重建效率（质子与伽马，3 个天顶角区间） |
 | `crab_results_0.1bin.root` | 点源曝光（Crab 方向，hZenAll，1 年基准） |
@@ -136,7 +138,8 @@ E<sup>2</sup>dN/dE = (E/1000)<sup>2</sup> · F · 1000
 ## 4. 环境依赖
 
 - **ROOT** 6.3x（测试于 6.32.06）；需要 `TFile`、`TGraph`、`TH1F`、`TString`。
-- 不需要 Python、额外的 ROOT 库或网络服务。
+- 绘图脚本需要 **Python 3 + matplotlib**；不运行绘图时不需要 Python。
+- 不需要额外的 ROOT 库或网络服务。
 
 ---
 
@@ -204,13 +207,30 @@ Noff_total, Ns_5sigma, Phi_gamma, E2dNdE_TeV_cm2_s_sr
 
 ---
 
-## 7. 报告
+## 7. 绘图
+
+先运行点源宏生成 `point_source_sensitivity.csv` 和 `point_source_sensitivity_area1_5.csv`，再在仓库根目录执行：
+
+```bash
+python3 scripts/plot_pointsource_sensitivity.py
+```
+
+脚本读取当前目录的两个 CSV，输出：
+
+- `point_source_sensitivity.png` / `.pdf`（标称面积）
+- `point_source_sensitivity_area1_5.png` / `.pdf`（1/5 面积）
+
+`figures/` 里已经放了这两套图，可直接查看；重新运行宏后可以用脚本覆盖生成。
+
+---
+
+## 8. 报告
 
 `弥散与点源灵敏度计算方法.pdf` 给出公式、输入量、背景、求解、点源/弥散 1/3/10 年结果表、代码行号定位与易错点。
 
 ---
 
-## 8. 复现检查
+## 9. 复现检查
 
 用仓库自带输入跑上面的命令后，可对照：
 
@@ -220,12 +240,12 @@ Noff_total, Ns_5sigma, Phi_gamma, E2dNdE_TeV_cm2_s_sr
 
 ---
 
-## 9. 版本与变更
+## 10. 版本与变更
 
 - **2026-12**：Li & Ma 改为精确二分；移除 N<sub>s</sub> ≥ 10 下限；曝光扩展到 3 年；加入 1/5 面积；弥散归一化改为曝光加权立体角（修正此前约 20 倍偏低）。
 
 ---
 
-## 10. 说明
+## 11. 说明
 
 本仓库为内部研究代码。输入数据（效率、曝光）已随仓库提供；结果 CSV、图与中间产物不入库，运行宏可重新生成。
