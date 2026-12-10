@@ -11,7 +11,8 @@
 | `macros/compute_pointsource_multi.C` | 点源灵敏度：18 方案 × 2 面积 × 1/3/10 年 |
 | `macros/compute_sensitivity_multi.C` | 弥散灵敏度：22 个银道坐标格子，曝光加权立体角 |
 | `scripts/plot_pointsource_sensitivity.py` | 读点源 CSV，画 3×3 灵敏度图 |
-| `figures/` | 现成的点源灵敏度图（PNG/PDF，标称与 1/5 面积） |
+| `scripts/plot_diffuse_sensitivity.py` | 读弥散 CSV，画 3×3 灵敏度图（per sr） |
+| `figures/` | 现成的点源与弥散灵敏度图（PNG/PDF，标称与 1/5 面积） |
 | `弥散与点源灵敏度计算方法.pdf` | 方法、公式、结果表、代码位置 |
 | `trigger_eff_*.root` | 触发/重建效率（质子与伽马，3 个天顶角区间） |
 | `crab_results_0.1bin.root` | 点源曝光（Crab 方向，hZenAll，1 年基准） |
@@ -209,18 +210,24 @@ Noff_total, Ns_5sigma, Phi_gamma, E2dNdE_TeV_cm2_s_sr
 
 ## 7. 绘图
 
-先运行点源宏生成 `point_source_sensitivity.csv` 和 `point_source_sensitivity_area1_5.csv`，再在仓库根目录执行：
+先运行宏生成 CSV，再在仓库根目录执行：
 
 ```bash
+# 点源（读取 point_source_sensitivity*.csv）
 python3 scripts/plot_pointsource_sensitivity.py
+
+# 弥散（读取 sensitivity_summary*.csv）
+python3 scripts/plot_diffuse_sensitivity.py
 ```
 
-脚本读取当前目录的两个 CSV，输出：
+输出：
 
 - `point_source_sensitivity.png` / `.pdf`（标称面积）
 - `point_source_sensitivity_area1_5.png` / `.pdf`（1/5 面积）
+- `diffuse_sensitivity.png` / `.pdf`（标称面积，per sr）
+- `diffuse_sensitivity_area1_5.png` / `.pdf`（1/5 面积，per sr）
 
-`figures/` 里已经放了这两套图，可直接查看；重新运行宏后可以用脚本覆盖生成。
+`figures/` 里已经放了这四套图，可直接查看；重新运行宏后可以用脚本覆盖生成。
 
 ---
 
